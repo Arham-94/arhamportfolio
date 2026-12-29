@@ -16,7 +16,7 @@ const contactData = {
 
   whatsapp: "923127501106",
 
-  fiverr: "YOUR_FIVERR_PROFILE_URL",
+  fiverr: "https://www.fiverr.com/s/8xKbxGE",
 
   socialLinks: {
     github: "https://github.com/Arham-94",
@@ -282,7 +282,7 @@ export default function ContactSection() {
             >
               <div
                 className="contact-whatsapp-icon"
-                style={{ color: "#25D366" }}
+                style={{ color: "var(--fiverr)" }}
               >
                 <MessageCircle size={18} />
               </div>
@@ -312,7 +312,7 @@ export default function ContactSection() {
               icon={SiGithub}
               name="GitHub"
               href={contactData.socialLinks.github}
-              color="#ffffff"
+              color="currentColor"
             />
 
             {/* LinkedIn */}
@@ -339,7 +339,7 @@ export default function ContactSection() {
               icon={SiX}
               name="X / Twitter"
               href={contactData.socialLinks.x}
-              color="#ffffff"
+              color="currentColor"
             />
 
             {/* Email */}

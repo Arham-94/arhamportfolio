@@ -1,96 +1,45 @@
-"use client";
-
-import { MagneticButton } from "./magnetic-button";
-
-// A single revealable line/block.
-function Reveal({
-  show,
-  delay = 0,
-  blur = true,
-  children,
-  className,
-}: {
-  show: boolean;
-  delay?: number;
-  blur?: boolean;
-  children: React.ReactNode;
-  className?: string;
-}) {
+/**
+ * Server Component: rendered immediately in the HTML with zero opacity/blur/
+ * transform entrance gating, so text and buttons are always visible even if
+ * JavaScript is slow, blocked, or disabled.
+ */
+export function HeroContent() {
   return (
-    <div className={className}>
-      <div
-        style={{
-          opacity: show ? 1 : 0,
-          transform: show ? "translateY(0)" : "translateY(28px)",
-          filter: blur ? (show ? "blur(0)" : "blur(10px)") : undefined,
-          transition:
-            "opacity 800ms cubic-bezier(0.22,1,0.36,1), transform 800ms cubic-bezier(0.22,1,0.36,1), filter 800ms ease",
-          transitionDelay: `${delay}ms`,
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
-
-export function HeroContent({ stage }: { stage: number }) {
-  const headlineLines = ["I BUILD DIGITAL", "EXPERIENCES", "THAT FEEL ALIVE."];
-
-  return (
-    <div className="max-w-xl text-center md:text-left lg:text-left">
-      {/* Eyebrow */}
-      <Reveal show={stage >= 3} className="mb-6 lg:mb-8">
-        <div className="flex items-center gap-3">
-          <span
-            className="h-px w-8 bg-muted-foreground/60"
-            aria-hidden="true"
-          />
-          <span className="font-mono text-[11px] uppercase tracking-[0.4em] text-muted-foreground">
-            Full-Stack Web Developer
-          </span>
-        </div>
-      </Reveal>
-
-      {/* Headline — revealed line by line */}
-      <h1 className="text-pretty font-sans text-[clamp(2rem,5vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-foreground">
-        {headlineLines.map((line, i) => (
-          <span key={line} className="block overflow-hidden">
-            <Reveal show={stage >= 4} delay={i * 110} blur={false}>
-              <span className="block">{line}</span>
-            </Reveal>
-          </span>
-        ))}
+    <div className="flex w-full max-w-lg flex-col items-center text-center md:items-start md:text-left">
+      {/* 1. Name (single H1) */}
+      <h1 className="font-sans text-[clamp(2.5rem,5.2vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-foreground">
+        Arham Khan
       </h1>
 
-      {/* Supporting paragraph */}
-      <Reveal show={stage >= 5} delay={80} className="mt-7 lg:mt-9">
-        <p className="max-w-md text-pretty text-base leading-relaxed text-muted-foreground lg:text-lg">
-          I design and develop modern web experiences that combine thoughtful
-          design, powerful technology, and meaningful interaction.
-        </p>
-      </Reveal>
+      {/* 2. Tagline on two lines — 16px from name */}
+      <p className="mt-4 font-sans text-base font-medium leading-snug tracking-[0.02em] text-foreground/85 sm:text-lg">
+        <span className="block">Full-Stack Web Developer</span>
+        <span className="block text-muted-foreground">
+          I build digital experiences that feel alive
+        </span>
+      </p>
 
-      {/* CTA group */}
-      <Reveal show={stage >= 6} delay={120} className="mt-9 lg:mt-11">
-        <div className="flex flex-wrap items-center gap-4 justify-center md:justify-start lg:justify-start">
-          <MagneticButton
-            href="#projects"
-            variant="primary"
-            ariaLabel="Explore my work"
-          >
-            Explore My Work
-          </MagneticButton>
-          <MagneticButton
-            href="#contact"
-            variant="secondary"
-            strength={0.25}
-            ariaLabel="Let's connect"
-          >
-            Let&apos;s Connect
-          </MagneticButton>
-        </div>
-      </Reveal>
+      {/* 3. Short 2-line paragraph — 24px from tagline */}
+      <p className="mt-6 max-w-md text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+        I design and build fast, modern web applications with clean interfaces,
+        reliable APIs, and thoughtful AI-powered workflows.
+      </p>
+
+      {/* 4. Primary & secondary CTAs — 32px from paragraph */}
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:justify-start">
+        <a
+          href="#projects"
+          className="inline-flex items-center justify-center rounded-full bg-[var(--cta-bg)] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--cta-fg)] transition-[transform,background-color] duration-200 hover:scale-[1.03] hover:bg-[var(--cta-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:px-7 sm:py-3.5"
+        >
+          Explore My Work
+        </a>
+        <a
+          href="#contact"
+          className="inline-flex items-center justify-center rounded-full border border-border bg-card px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-foreground transition-colors duration-200 hover:border-foreground/50 hover:bg-[var(--recessed)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:px-7 sm:py-3.5"
+        >
+          Let&apos;s Connect
+        </a>
+      </div>
     </div>
   );
 }

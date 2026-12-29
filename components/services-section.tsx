@@ -1,5 +1,3 @@
-"use client";
-
 import { ArrowUpRight, Check, ExternalLink } from "lucide-react";
 
 /* =========================================================
@@ -187,7 +185,7 @@ export default function ServicesSection() {
           </p>
 
           <a
-            href="https://www.fiverr.com/"
+            href="https://www.fiverr.com/s/8xKbxGE"
             target="_blank"
             rel="noopener noreferrer"
             className="services-fiverr-link"
