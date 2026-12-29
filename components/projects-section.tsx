@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ElementType } from "react";
+import Image from "next/image";
 import { ArrowUpRight, Play, X } from "lucide-react";
 
 import {
@@ -204,7 +205,7 @@ const skillIcons: Record<
 
   Django: {
     icon: SiDjango,
-    color: "#092E20",
+    color: "var(--brand-text)",
   },
 
   FastAPI: {
@@ -373,9 +374,13 @@ function ProjectMedia({
 
         {/* Screen */}
         <div className="project-laptop-screen">
-          <img
+          <Image
             src={project.cover}
             alt={`${project.name} desktop project preview`}
+            fill
+            loading="lazy"
+            sizes="(max-width: 700px) 75vw, (max-width: 1000px) 80vw, 530px"
+            className="object-top"
           />
 
           {/* Screen glass reflection */}
@@ -425,9 +430,13 @@ function ProjectMedia({
         */}
 
         <div className="project-mobile-screen">
-          <img
+          <Image
             src={mobileImage}
             alt={`${project.name} mobile project preview`}
+            fill
+            loading="lazy"
+            sizes="(max-width: 480px) 66px, (max-width: 700px) 82px, 120px"
+            className="object-cover object-top"
           />
         </div>
       </div>
@@ -521,7 +530,7 @@ export default function ProjectsSection() {
           CATEGORY TABS
       ===================================================== */}
 
-      <div className="project-category-tabs mx-auto flex max-w-6xl items-center rounded-4xl border border-[oklch(1_0_0_/_0.1)] bg-[oklch(0.2_0.004_260_/_0.55)] px-4 py-3 shadow-[0_8px_40px_-12px_oklch(0_0_0_/_0.6)] backdrop-blur-xl sm:px-6">
+      <div className="project-category-tabs mx-auto flex max-w-6xl flex-wrap items-center rounded-4xl border border-border bg-card px-4 py-3 shadow-[var(--shadow-card)] sm:px-6">
         {projectCategories.map((category) => (
           <button
             key={category.key}

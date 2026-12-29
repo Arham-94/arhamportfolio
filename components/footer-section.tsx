@@ -1,5 +1,3 @@
-"use client";
-
 import { ArrowUpRight, Heart } from "lucide-react";
 import { SiGithub, SiInstagram, SiX } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa6";
@@ -21,7 +19,11 @@ export default function Footer() {
             </div>
           </div>
 
-          <a href="/" className="site-footer-back-top">
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="site-footer-back-top"
+          >
             <span>BACK TO TOP</span>
             <ArrowUpRight size={15} />
           </a>

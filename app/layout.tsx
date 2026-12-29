@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -15,12 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-/* =========================================================
-   SITE CONFIG
-========================================================= */
-
 const siteUrl = "https://arhamdev.vercel.app";
-
 const siteName = "Arham Khan";
 const siteTitle = "Arham Khan — Full-Stack Web Developer";
 const siteDescription =
@@ -51,40 +47,22 @@ const siteKeywords = [
   "landing page development",
 ];
 
-/* =========================================================
-   SEO METADATA
-========================================================= */
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-
   title: {
     default: siteTitle,
     template: "%s | Arham Khan",
   },
-
   description: siteDescription,
-
   keywords: siteKeywords,
-
   applicationName: siteName,
-
-  authors: [
-    {
-      name: "Arham Khan",
-      url: siteUrl,
-    },
-  ],
-
+  authors: [{ name: "Arham Khan", url: siteUrl }],
   creator: "Arham Khan",
   publisher: "Arham Khan",
-
   category: "technology",
-
   alternates: {
     canonical: siteUrl,
   },
-
   robots: {
     index: true,
     follow: true,
@@ -98,7 +76,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -106,7 +83,6 @@ export const metadata: Metadata = {
     siteName,
     title: siteTitle,
     description: siteDescription,
-
     images: [
       {
         url: "/opengraph-image.png",
@@ -116,55 +92,39 @@ export const metadata: Metadata = {
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-
     images: ["/opengraph-image.png"],
-
     creator: "@ArhamDev94",
   },
-
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "64x64" }],
+    shortcut: "/icon.png",
     apple: "/apple-icon.png",
   },
-
-  manifest: "/manifest.webmanifest",
 };
 
-/* =========================================================
-   VIEWPORT
-========================================================= */
-
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#0a0a0b",
-
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
-/* =========================================================
-   STRUCTURED DATA
-========================================================= */
-
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-
   name: "Arham Khan",
-
   url: siteUrl,
-
+  image: `${siteUrl}/about-image.png`,
   jobTitle: "Full-Stack Web Developer",
-
   description: siteDescription,
-
   knowsAbout: [
     "Web Development",
     "Full-Stack Development",
@@ -179,37 +139,28 @@ const personSchema = {
     "UI/UX",
     "Responsive Web Design",
   ],
-
   sameAs: [
-    // Add your real profiles here
-    // "https://github.com/yourusername",
-    // "https://www.linkedin.com/in/yourusername",
-    // "https://www.instagram.com/yourusername",
+    "https://github.com/Arham-94",
+    "https://www.linkedin.com/in/arham-khan-36958a370/",
+    "https://www.instagram.com/arhamdeveloper",
+    "https://x.com/ArhamDev94",
+    "https://www.fiverr.com/s/8xKbxGE",
   ],
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-
   name: siteName,
-
   url: siteUrl,
-
   description: siteDescription,
-
   author: {
     "@type": "Person",
     name: "Arham Khan",
     url: siteUrl,
   },
-
   inLanguage: "en-US",
 };
-
-/* =========================================================
-   ROOT LAYOUT
-========================================================= */
 
 export default function RootLayout({
   children,
@@ -219,24 +170,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-background`}
+      suppressHydrationWarning
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-background`}
     >
       <head>
-        {/* =====================================================
-            PERSON STRUCTURED DATA
-        ===================================================== */}
-
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(personSchema),
           }}
         />
-
-        {/* =====================================================
-            WEBSITE STRUCTURED DATA
-        ===================================================== */}
-
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -244,11 +187,9 @@ export default function RootLayout({
           }}
         />
       </head>
-
       <body className="font-sans antialiased">
-        {children}
-
-        {process.env.NODE_ENV === "production" && <Analytics />}
+        <ThemeProvider>{children}</ThemeProvider>
+        {process.env.NEXT_PUBLIC_VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

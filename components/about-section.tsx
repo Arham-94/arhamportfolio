@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 type Tab = "education" | "experience";
 
@@ -57,9 +58,9 @@ export default function AboutSection() {
                 01
               </span> */}
 
-              <span className="h-px w-8 bg-border" />
+              <span className="h-px w-8 bg-[var(--section-label-bar)]" />
 
-              <span className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--section-label)]">
                 About
               </span>
             </div>
@@ -83,10 +84,13 @@ export default function AboutSection() {
 
             {/* Image container */}
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border bg-card">
-              <img
+              <Image
                 src="/about-image.png"
-                alt="Portrait"
-                className="h-full w-full object-cover grayscale transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                alt="Portrait of Arham Khan, Full-Stack Web Developer"
+                fill
+                loading="lazy"
+                sizes="(max-width: 1023px) min(90vw, 448px), 448px"
+                className="object-cover object-top grayscale transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
               />
 
               {/* Gradient */}
@@ -182,13 +186,13 @@ export default function AboutSection() {
                 onClick={() => setActiveTab("education")}
                 className={`relative pb-5 text-sm uppercase tracking-[0.16em] transition-colors ${
                   activeTab === "education"
-                    ? "text-foreground"
+                    ? "text-[var(--tab-active-text)]"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 Education
                 {activeTab === "education" && (
-                  <span className="absolute bottom-[-1px] left-0 h-px w-full bg-foreground" />
+                  <span className="absolute bottom-[-1px] left-0 h-[2px] w-full bg-[var(--tab-active-bar)]" />
                 )}
               </button>
 
@@ -200,13 +204,13 @@ export default function AboutSection() {
                 onClick={() => setActiveTab("experience")}
                 className={`relative pb-5 text-sm uppercase tracking-[0.16em] transition-colors ${
                   activeTab === "experience"
-                    ? "text-foreground"
+                    ? "text-[var(--tab-active-text)]"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 Experience
                 {activeTab === "experience" && (
-                  <span className="absolute bottom-[-1px] left-0 h-px w-full bg-foreground" />
+                  <span className="absolute bottom-[-1px] left-0 h-[2px] w-full bg-[var(--tab-active-bar)]" />
                 )}
               </button>
             </div>
@@ -226,7 +230,7 @@ export default function AboutSection() {
               {items.map((item, index) => (
                 <article
                   key={`${activeTab}-${index}`}
-                  className="group relative grid gap-5 rounded-2xl border border-border/70 bg-card/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-border hover:bg-card sm:grid-cols-[140px_1fr] sm:p-7"
+                  className="group relative grid gap-5 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--card-hover-border)] hover:shadow-[var(--shadow-card-hover)] sm:grid-cols-[140px_1fr] sm:p-7"
                 >
                   {/* TIMELINE DOT */}
                   <div className="absolute -left-[4px] top-8 hidden h-[9px] w-[9px] rounded-full border-2 border-background bg-muted-foreground sm:block" />
@@ -242,9 +246,9 @@ export default function AboutSection() {
                   <div>
                     <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                       <div>
-                        <h4 className="text-lg font-medium tracking-[-0.02em]">
+                        <h3 className="text-lg font-medium tracking-[-0.02em]">
                           {item.title}
-                        </h4>
+                        </h3>
 
                         <p className="mt-1 text-sm text-muted-foreground">
                           {item.institution}
